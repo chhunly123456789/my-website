@@ -1,10 +1,972 @@
 <!DOCTYPE html>
-<html lang="km">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>My Website</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glow Skin — Products</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{
+            --bg:#faf8f3;
+            --surface:#ffffff;
+            --ink:#2a2621;
+            --ink-dim:#736a5f;
+            --ink-faint:#a89e91;
+            --sage:#748a6c;
+            --sage-dim:#e7ede3;
+            --clay:#bd7452;
+            --clay-dim:#f3e2d8;
+            --line:#eae4d8;
+            --radius:10px;
+        }
+        *{ box-sizing:border-box; }
+        body{ margin:0; background:var(--bg); color:var(--ink); font-family:'Inter', sans-serif; }
+        .wrap{ max-width:1180px; margin:0 auto; padding:0 28px; }
+        a{ color:inherit; text-decoration:none; }
+
+        .promo{
+            background:var(--ink); color:var(--bg); text-align:center; font-size:12.5px;
+            padding:9px 12px; letter-spacing:.02em;
+        }
+        nav{ border-bottom:1px solid var(--line); background:var(--surface); position:sticky; top:0; z-index:20; }
+        .nav-row{ display:flex; align-items:center; gap:24px; padding:16px 0; }
+        .logo{ font-family:'Fraunces', serif; font-weight:600; font-size:21px; margin-right:auto; }
+        .navlinks{ display:flex; gap:22px; font-size:14px; color:var(--ink-dim); }
+        .navlinks a.active{ color:var(--ink); font-weight:600; }
+        .navlinks a:hover{ color:var(--ink); }
+        .nav-search{
+            display:flex; align-items:center; gap:8px; background:var(--bg); border:1px solid var(--line);
+            border-radius:20px; padding:8px 14px; width:220px;
+        }
+        .nav-search input{ border:none; background:none; outline:none; font-size:13px; width:100%; font-family:inherit; }
+        .nav-search .icon{ color:var(--ink-faint); }
+        .nav-actions{ display:flex; align-items:center; gap:10px; }
+        .admin-open-btn{
+            background:none; border:1px solid var(--line); border-radius:20px; padding:9px 15px;
+            font-size:13px; cursor:pointer; font-family:inherit; color:var(--ink-dim);
+        }
+        .admin-open-btn:hover{ border-color:var(--clay); color:var(--clay); }
+        .cart-btn{
+            background:var(--ink); color:var(--bg); border:none; border-radius:20px; padding:10px 16px;
+            font-size:13px; cursor:pointer; font-family:inherit; display:flex; align-items:center; gap:8px;
+        }
+        .cart-count{ background:var(--clay); color:#fff; border-radius:50%; min-width:18px; height:18px; display:inline-flex; align-items:center; justify-content:center; font-size:10.5px; padding:0 4px; }
+        .cat-strip{ display:flex; gap:8px; padding:12px 0 16px; flex-wrap:wrap; }
+        .cat-chip{
+            font-size:12.5px; padding:7px 14px; border-radius:20px; border:1px solid var(--line);
+            background:var(--surface); color:var(--ink-dim); cursor:pointer; font-family:inherit;
+        }
+        .cat-chip.active{ background:var(--sage); border-color:var(--sage); color:#fff; }
+
+        .hero{ padding:52px 0 40px; }
+        .hero .wrap{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; align-items:center; }
+        .display{ font-family:'Fraunces', serif; font-weight:600; font-size:44px; line-height:1.08; margin:0 0 16px; }
+        .hero p{ color:var(--ink-dim); font-size:15.5px; line-height:1.6; max-width:440px; margin:0 0 24px; }
+        .hero-ctas{ display:flex; gap:12px; flex-wrap:wrap; margin-bottom:22px; }
+        .btn-primary{ background:var(--sage); color:#fff; padding:12px 20px; border-radius:24px; font-size:13.5px; font-weight:600; }
+        .btn-outline{ border:1px solid var(--line); padding:12px 20px; border-radius:24px; font-size:13.5px; color:var(--ink-dim); }
+        .trust-row{ display:flex; gap:18px; flex-wrap:wrap; font-size:12.5px; color:var(--ink-dim); }
+        .hero-visual{
+            aspect-ratio:1/1; border-radius:24px; background:linear-gradient(150deg, var(--sage-dim), var(--clay-dim));
+            display:flex; align-items:center; justify-content:center;
+        }
+        .hero-visual span{ font-family:'Fraunces', serif; font-style:italic; font-size:26px; color:var(--ink); opacity:.6; }
+
+        .section{ padding:36px 0 56px; }
+        .section-head{ display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:8px; flex-wrap:wrap; gap:12px; }
+        .section-head h2{ font-family:'Fraunces', serif; font-weight:600; font-size:26px; margin:0 0 4px; }
+        .section-head p{ color:var(--ink-dim); font-size:13.5px; margin:0; }
+        .results-bar{ display:flex; justify-content:space-between; align-items:center; margin:18px 0 20px; font-size:13px; color:var(--ink-dim); }
+        .sort-select{ border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:12.5px; font-family:inherit; background:var(--surface); color:var(--ink-dim); }
+
+        .product-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:20px; }
+        .product-card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; display:flex; flex-direction:column; }
+        .product-thumb{
+            aspect-ratio:1/1; position:relative; display:flex; align-items:center; justify-content:center;
+            background-size:cover; background-position:center;
+        }
+        .product-badge{
+            position:absolute; top:10px; left:10px; background:var(--clay); color:#fff; font-size:10.5px;
+            padding:4px 9px; border-radius:20px; font-weight:600; letter-spacing:.02em;
+        }
+        .wishlist-btn{
+            position:absolute; top:10px; right:10px; width:30px; height:30px; border-radius:50%; border:none;
+            background:rgba(255,255,255,.85); cursor:pointer; font-size:15px; color:var(--ink-dim);
+        }
+        .wishlist-btn.active{ color:var(--clay); }
+        .jar{ width:56px; height:64px; border-radius:10px 10px 16px 16px; opacity:.9; }
+        .product-info{ padding:14px 14px 16px; display:flex; flex-direction:column; gap:5px; }
+        .product-info .cat{ font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint); }
+        .product-info h4{ font-family:'Fraunces', serif; font-weight:500; font-size:15.5px; margin:0; line-height:1.3; }
+        .rating{ font-size:12px; color:var(--ink-dim); }
+        .stars{ color:var(--clay); letter-spacing:1px; }
+        .price-row{ display:flex; align-items:baseline; gap:8px; margin-top:2px; }
+        .price{ font-family:'Fraunces', serif; font-size:17px; }
+        .price-old{ font-size:12px; color:var(--ink-faint); text-decoration:line-through; }
+        .stock-note{ font-size:11px; color:var(--ink-faint); }
+        .stock-note.low{ color:#b06a00; }
+        .add-btn{
+            margin-top:8px; background:var(--ink); color:var(--bg); border:none; border-radius:8px; padding:10px;
+            font-size:12.5px; font-weight:600; cursor:pointer; font-family:inherit;
+        }
+        .add-btn.added{ background:var(--sage); }
+        .empty-state{ grid-column:1/-1; text-align:center; padding:60px 10px; color:var(--ink-faint); }
+        .empty-state .serif{ display:block; font-family:'Fraunces', serif; font-size:19px; color:var(--ink-dim); margin-bottom:6px; }
+
+        .trust-strip{ background:var(--sage-dim); padding:26px 0; }
+        .trust-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; font-size:13px; }
+        .trust-grid strong{ display:block; font-family:'Fraunces', serif; font-size:14.5px; margin-bottom:3px; }
+        footer{ padding:48px 0 24px; }
+        .footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:24px; margin-bottom:30px; }
+        .footer-grid p{ color:var(--ink-dim); font-size:13px; line-height:1.6; }
+        .footer-grid h5{ font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-faint); margin:0 0 12px; }
+        .footer-grid ul{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:9px; font-size:13.5px; color:var(--ink-dim); }
+        .footer-bottom{ border-top:1px solid var(--line); padding-top:18px; display:flex; justify-content:space-between; font-size:12px; color:var(--ink-faint); flex-wrap:wrap; gap:8px; }
+
+        /* overlay + cart drawer */
+        .overlay{ position:fixed; inset:0; background:rgba(20,18,14,.4); opacity:0; pointer-events:none; transition:opacity .2s ease; z-index:40; }
+        .overlay.open{ opacity:1; pointer-events:auto; }
+        .drawer{
+            position:fixed; top:0; right:-420px; width:min(420px,100%); height:100%; background:var(--surface);
+            z-index:41; transition:right .28s ease; display:flex; flex-direction:column; box-shadow:-10px 0 30px rgba(0,0,0,.1);
+        }
+        .drawer.open{ right:0; }
+        .drawer-head{ display:flex; justify-content:space-between; align-items:center; padding:20px 22px; border-bottom:1px solid var(--line); }
+        .drawer-head h3{ font-family:'Fraunces', serif; font-size:19px; margin:0; }
+        .drawer-close{ border:none; background:none; font-size:20px; cursor:pointer; color:var(--ink-dim); }
+        .drawer-body{ flex:1; overflow-y:auto; padding:16px 22px; }
+        .cart-empty{ text-align:center; color:var(--ink-faint); padding:40px 10px; font-size:13.5px; }
+        .cart-line{ display:flex; gap:12px; padding:14px 0; border-bottom:1px solid var(--line); align-items:center; }
+        .jar-sm{ width:40px; height:46px; flex-shrink:0; background-size:cover; background-position:center; }
+        .cart-line-info{ flex:1; }
+        .cart-line-info .name{ font-size:13.5px; font-weight:600; }
+        .cart-line-info .cat{ font-size:11px; color:var(--ink-faint); margin-bottom:6px; }
+        .qty-control{ display:flex; align-items:center; gap:8px; }
+        .qty-control button{ width:22px; height:22px; border-radius:5px; border:1px solid var(--line); background:none; cursor:pointer; font-size:12px; }
+        .remove-line{ border:none !important; width:auto !important; font-size:11px !important; color:var(--ink-faint); margin-left:6px; }
+        .cart-line-price{ font-size:13px; font-weight:600; white-space:nowrap; }
+        .drawer-foot{ border-top:1px solid var(--line); padding:18px 22px; }
+        .customer-fields{ display:flex; flex-direction:column; gap:8px; margin-bottom:14px; }
+        .customer-fields input{
+            border:1px solid var(--line); border-radius:8px; padding:9px 11px; font-size:13px; font-family:inherit; background:var(--bg);
+        }
+        .subtotal-row{ display:flex; justify-content:space-between; font-size:14.5px; font-weight:600; margin-bottom:14px; }
+        .checkout-btn{ width:100%; background:var(--ink); color:var(--bg); border:none; border-radius:8px; padding:13px; font-size:14px; font-weight:600; cursor:pointer; font-family:inherit; }
+
+        /* ---- admin panel ---- */
+        .admin-panel{
+            position:fixed; top:0; right:-100%; width:min(880px,100%); height:100%; background:var(--surface);
+            z-index:51; transition:right .28s ease; display:flex; flex-direction:column; box-shadow:-12px 0 30px rgba(0,0,0,.12);
+        }
+        .admin-panel.open{ right:0; }
+        .admin-head{ display:flex; align-items:center; justify-content:space-between; padding:20px 26px; border-bottom:1px solid var(--line); }
+        .admin-head h3{ font-family:'Fraunces', serif; font-weight:600; font-size:21px; margin:0; }
+        .admin-status{ font-size:11.5px; color:var(--ink-faint); }
+        .admin-body{ flex:1; overflow-y:auto; padding:22px 26px 50px; }
+        .admin-stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:26px; }
+        .admin-stat{ border:1px solid var(--line); border-radius:10px; padding:13px 15px; background:var(--bg); }
+        .admin-stat .num{ font-family:'Fraunces', serif; font-size:22px; display:block; }
+        .admin-stat .lbl{ font-size:11px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.04em; }
+        .admin-section-title{ font-family:'Fraunces', serif; font-size:17px; margin:0 0 12px; font-weight:600; }
+        .admin-toolbar{ display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap; }
+        .admin-toolbar input, .admin-toolbar select{
+            border:1px solid var(--line); border-radius:8px; padding:9px 11px; font-size:13px; font-family:inherit; background:var(--bg);
+        }
+        .admin-toolbar input{ flex:1; min-width:160px; }
+
+        .admin-form{ display:grid; grid-template-columns:auto 1fr 1fr; gap:12px; border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:30px; align-items:end; background:var(--bg); }
+        .admin-form input, .admin-form select{ width:100%; padding:9px 10px; border:1px solid var(--line); border-radius:7px; font-size:13px; font-family:inherit; box-sizing:border-box; background:var(--surface); }
+        .admin-form label{ font-size:11px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.03em; display:block; margin-bottom:5px; }
+        .admin-form .full{ grid-column:1/-1; }
+        .admin-form .field-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; grid-column:2/4; }
+        .image-upload{
+            width:88px; height:88px; border-radius:10px; border:1.5px dashed var(--line); background:var(--surface);
+            display:flex; align-items:center; justify-content:center; cursor:pointer; overflow:hidden; position:relative; flex-shrink:0;
+        }
+        .image-upload img{ width:100%; height:100%; object-fit:cover; }
+        .image-upload span{ font-size:10.5px; color:var(--ink-faint); text-align:center; padding:0 6px; }
+        .image-upload input[type=file]{ position:absolute; inset:0; opacity:0; cursor:pointer; }
+        .admin-submit-btn{ grid-column:1/-1; background:var(--sage); color:#fff; border:none; padding:11px 16px; border-radius:8px; font-size:13.5px; font-weight:600; cursor:pointer; font-family:inherit; }
+        .admin-submit-btn:hover{ opacity:.92; }
+
+        .admin-table{ width:100%; border-collapse:collapse; font-size:13px; }
+        .admin-table th{ text-align:left; padding:9px 8px; border-bottom:1px solid var(--line); font-size:11px; text-transform:uppercase; letter-spacing:.03em; color:var(--ink-faint); cursor:pointer; user-select:none; }
+        .admin-table th.sortable:hover{ color:var(--clay); }
+        .admin-table th .arrow{ font-size:9px; margin-left:3px; }
+        .admin-table td{ padding:9px 8px; border-bottom:1px solid var(--line); vertical-align:middle; }
+        .admin-table input, .admin-table select{ width:100%; padding:6px 7px; border:1px solid var(--line); border-radius:6px; font-size:12px; font-family:inherit; box-sizing:border-box; }
+        .row-thumb{ width:36px; height:36px; border-radius:6px; background-size:cover; background-position:center; background-color:var(--sage-dim); flex-shrink:0; }
+        .row-thumb-upload{ width:36px; height:36px; border-radius:6px; border:1px dashed var(--line); position:relative; cursor:pointer; background-size:cover; background-position:center; }
+        .row-thumb-upload input{ position:absolute; inset:0; opacity:0; cursor:pointer; }
+        .admin-row-actions{ display:flex; gap:6px; white-space:nowrap; }
+        .admin-row-actions button{ border:1px solid var(--line); background:var(--surface); border-radius:6px; padding:5px 9px; font-size:11px; cursor:pointer; font-family:inherit; }
+        .admin-row-actions .save-btn{ border-color:var(--sage); color:var(--sage); }
+        .admin-row-actions .delete-btn:hover{ background:#fdecea; border-color:#e57373; color:#c0392b; }
+        .stock-flag{ display:inline-block; padding:3px 8px; border-radius:20px; font-size:11px; }
+        .stock-flag.in{ background:#eaf6ec; color:#2e7d32; }
+        .stock-flag.low{ background:#fff3e0; color:#b06a00; }
+        .stock-flag.out{ background:#fdecea; color:#c0392b; }
+        .admin-empty{ text-align:center; color:var(--ink-faint); padding:34px 0; font-size:13px; }
+
+        .admin-tabs{ display:flex; gap:8px; margin-bottom:22px; border-bottom:1px solid var(--line); }
+        .admin-tab{
+            background:none; border:none; padding:10px 4px; margin-right:18px; font-size:14px; font-family:inherit;
+            color:var(--ink-faint); cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px;
+        }
+        .admin-tab.active{ color:var(--ink); border-bottom-color:var(--clay); font-weight:600; }
+        .order-row-detail{ font-size:11.5px; color:var(--ink-faint); }
+        .order-status-pill{ font-size:10.5px; padding:3px 9px; border-radius:20px; background:var(--sage-dim); color:var(--sage); white-space:nowrap; }
+
+        @media (max-width: 900px){
+            .hero .wrap{ grid-template-columns:1fr; }
+            .footer-grid{ grid-template-columns:1fr 1fr; }
+            .trust-grid{ grid-template-columns:1fr 1fr; }
+            .admin-stats{ grid-template-columns:repeat(2,1fr); }
+            .admin-form{ grid-template-columns:1fr; }
+            .admin-form .field-row{ grid-column:1/-1; grid-template-columns:1fr 1fr; }
+        }
+    </style>
 </head>
 <body>
-  <h1>សួស្តី! វេបសាយរបស់ខ្ញុំដំណើរការហើយ</h1>
+
+<div class="promo">Free shipping on orders over $40 · 30-day returns</div>
+
+<nav>
+    <div class="wrap">
+        <div class="nav-row">
+            <div class="logo">Glow Skin</div>
+            <div class="navlinks">
+                <a href="#" class="active">Home</a>
+                <a href="#shop">Products</a>
+                <a href="#">Contact</a>
+                <a href="#">Login</a>
+            </div>
+            <div class="nav-search">
+                <span class="icon">⌕</span>
+                <input type="text" id="searchInput" placeholder="Search products, e.g. serum">
+            </div>
+            <div class="nav-actions">
+                <button class="admin-open-btn" id="adminOpenBtn">Manage products</button>
+                <button class="cart-btn" id="cartOpenBtn">Cart <span class="cart-count" id="cartCount">0</span></button>
+            </div>
+        </div>
+        <div class="cat-strip" id="catStrip"></div>
+    </div>
+</nav>
+
+
+
+<section class="hero">
+    <div class="wrap">
+        <div>
+            <h1 class="display">Healthy skin starts here</h1>
+            <p>Discover dermatologist-loved skin care for glowing, healthy skin — find your routine in under a minute with our quick filters below.</p>
+            <div class="hero-ctas">
+                <a href="#shop" class="btn-primary">Shop bestsellers</a>
+                <a href="#shop" class="btn-outline">Take the skin quiz</a>
+            </div>
+            <div class="trust-row">
+                <div class="trust-item">✓ Dermatologist tested</div>
+                <div class="trust-item">✓ Cruelty-free</div>
+                <div class="trust-item">✓ Free returns</div>
+            </div>
+        </div>
+        <div class="hero-visual"><span>Glow Skin</span></div>
+    </div>
+</section>
+
+<section class="section" id="shop">
+    <div class="wrap">
+        <div class="section-head">
+            <h2>Featured products</h2>
+            <p>Filter by category or search above to find exactly what your skin needs.</p>
+        </div>
+        <div class="results-bar">
+            <span id="resultsCount">Loading…</span>
+            <select class="sort-select" id="sortSelect">
+                <option value="featured">Sort: featured</option>
+                <option value="price-asc">Price: low to high</option>
+                <option value="price-desc">Price: high to low</option>
+                <option value="rating">Highest rated</option>
+            </select>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+    </div>
+</section>
+
+<div class="trust-strip">
+    <div class="wrap trust-grid">
+        <div><strong>Free shipping</strong>On orders over $40</div>
+        <div><strong>30-day returns</strong>No questions asked</div>
+        <div><strong>Dermatologist tested</strong>Every formula, every batch</div>
+        <div><strong>Secure checkout</strong>Encrypted payment</div>
+    </div>
+</div>
+
+<footer>
+    <div class="wrap">
+        <div class="footer-grid">
+            <div>
+                <div class="logo">Glow Skin</div>
+                <p>Premium skin care for glowing, healthy skin — backed by dermatologists, loved by your skin.</p>
+            </div>
+            <div><h5>Shop</h5><ul><li><a href="#shop">Cleansers</a></li><li><a href="#shop">Serums</a></li><li><a href="#shop">Moisturizers</a></li><li><a href="#shop">Sun care</a></li></ul></div>
+            <div><h5>Help</h5><ul><li><a href="#">Shipping & returns</a></li><li><a href="#">Track an order</a></li><li><a href="#">Contact us</a></li></ul></div>
+            <div><h5>Company</h5><ul><li><a href="#">About us</a></li><li><a href="#">Login</a></li></ul></div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 Glow Skin. All rights reserved.</span>
+            <span>Made for healthy skin.</span>
+        </div>
+    </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<div class="drawer" id="drawer">
+    <div class="drawer-head"><h3>Your cart</h3><button class="drawer-close" id="drawerClose" aria-label="Close cart">×</button></div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-foot" id="drawerFoot" style="display:none;">
+        <div class="customer-fields">
+            <input type="text" id="checkoutName" placeholder="Name (optional)">
+            <input type="email" id="checkoutEmail" placeholder="Email (optional, for receipt)">
+        </div>
+        <div class="subtotal-row"><span>Subtotal</span><span id="subtotalAmt">$0.00</span></div>
+        <button class="checkout-btn" id="checkoutBtn">Checkout</button>
+    </div>
+</div>
+
+<!-- Data management panel -->
+<div class="overlay" id="adminOverlay"></div>
+<div class="admin-panel" id="adminPanel">
+    <div class="admin-head">
+        <h3>Manage products</h3>
+        <div style="display:flex; align-items:center; gap:14px;">
+            <span class="admin-status" id="adminStatus">Loading catalog…</span>
+            <button class="drawer-close" id="adminClose" aria-label="Close data panel">×</button>
+        </div>
+    </div>
+    <div class="admin-body">
+        <div class="admin-tabs">
+            <button class="admin-tab active" id="tabProducts" data-admintab="products">Products</button>
+            <button class="admin-tab" id="tabOrders" data-admintab="orders">Customer purchases</button>
+        </div>
+
+        <div id="adminPanelProducts">
+            <div class="admin-stats" id="adminStats"></div>
+
+            <h4 class="admin-section-title">Add a product</h4>
+            <form class="admin-form" id="adminAddForm">
+                <div class="image-upload" id="addImageUpload">
+                    <span>Upload image</span>
+                    <input type="file" id="af-image" accept="image/*">
+                </div>
+                <div class="field-row">
+                    <div><label for="af-name">Name</label><input id="af-name" type="text" required placeholder="e.g. Rose Clay Mask"></div>
+                    <div><label for="af-cat">Category</label><input id="af-cat" type="text" required placeholder="e.g. Treatments"></div>
+                    <div><label for="af-price">Price ($)</label><input id="af-price" type="number" min="0" step="0.01" required placeholder="19.00"></div>
+                    <div><label for="af-rating">Rating (0–5)</label><input id="af-rating" type="number" min="0" max="5" step="0.1" placeholder="4.5"></div>
+                    <div>
+                        <label for="af-stock">Stock status</label>
+                        <select id="af-stock"><option value="in">In stock</option><option value="low">Low stock</option><option value="out">Out of stock</option></select>
+                    </div>
+                    <div><label for="af-badge">Badge (optional)</label><input id="af-badge" type="text" placeholder="e.g. New"></div>
+                </div>
+                <button type="submit" class="admin-submit-btn">Add product</button>
+            </form>
+
+            <h4 class="admin-section-title">All products</h4>
+            <div class="admin-toolbar">
+                <input type="text" id="adminSearch" placeholder="Search by name or category…">
+                <select id="adminSortSelect">
+                    <option value="default">Sort: catalog order</option>
+                    <option value="name">Name (A–Z)</option>
+                    <option value="price-asc">Price: low to high</option>
+                    <option value="price-desc">Price: high to low</option>
+                    <option value="rating-desc">Rating: highest first</option>
+                    <option value="stock">Stock status</option>
+                </select>
+            </div>
+            <div id="adminTableWrap"></div>
+        </div>
+
+        <div id="adminPanelOrders" style="display:none;">
+            <div class="admin-stats" id="orderStats"></div>
+            <h4 class="admin-section-title">Customer purchases</h4>
+            <div class="admin-toolbar">
+                <input type="text" id="orderSearch" placeholder="Search by customer name, email, or order ID…">
+                <select id="orderSortSelect">
+                    <option value="date-desc">Sort: newest first</option>
+                    <option value="date-asc">Oldest first</option>
+                    <option value="total-desc">Total: highest first</option>
+                    <option value="total-asc">Total: lowest first</option>
+                    <option value="customer">Customer (A–Z)</option>
+                </select>
+            </div>
+            <div id="orderTableWrap"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    /* ============ STORAGE-BACKED PRODUCT CATALOG ============ */
+    const DEFAULT_PRODUCTS = [
+        { id:'p1', image:'', name:'Gentle Facial Cleanser', cat:'Cleansers', price:15, oldPrice:null, rating:4.6, reviews:212, badge:null, stock:'in' },
+        { id:'p2', image:'', name:'Vitamin C Brightening Serum', cat:'Serums', price:25, oldPrice:32, rating:4.8, reviews:530, badge:'Bestseller', stock:'in' },
+        { id:'p3', image:'', name:'Daily Hydrating Moisturizer', cat:'Moisturizers', price:20, oldPrice:null, rating:4.5, reviews:184, badge:null, stock:'in' },
+        { id:'p4', image:'', name:'Mineral Sunscreen SPF 50+', cat:'Sun Care', price:18, oldPrice:null, rating:4.7, reviews:301, badge:'New', stock:'low' },
+        { id:'p5', image:'', name:'Collagen Boost Night Cream', cat:'Moisturizers', price:10, oldPrice:14, rating:4.3, reviews:96, badge:null, stock:'in' },
+        { id:'p6', image:'', name:'Gold Eye Patches (30 pairs)', cat:'Treatments', price:22, oldPrice:null, rating:4.9, reviews:412, badge:'Bestseller', stock:'in' },
+        { id:'p7', image:'', name:'Foam Cleanser for Sensitive Skin', cat:'Cleansers', price:14, oldPrice:null, rating:4.2, reviews:88, badge:null, stock:'in' },
+        { id:'p8', image:'', name:'Pink Peptide Eye Cream', cat:'Treatments', price:24, oldPrice:null, rating:4.6, reviews:140, badge:null, stock:'out' },
+        { id:'p9', image:'', name:'Collagen Wrinkle Cream', cat:'Moisturizers', price:21, oldPrice:null, rating:4.4, reviews:117, badge:null, stock:'in' },
+        { id:'p10', image:'', name:'Hydrogel Sleeping Mask', cat:'Treatments', price:19, oldPrice:null, rating:4.5, reviews:203, badge:null, stock:'low' },
+        { id:'p11', image:'', name:'Niacinamide Pore Serum', cat:'Serums', price:23, oldPrice:null, rating:4.7, reviews:265, badge:null, stock:'in' },
+        { id:'p12', image:'', name:'Soothing Aloe Toner', cat:'Cleansers', price:13, oldPrice:null, rating:4.3, reviews:71, badge:null, stock:'in' },
+        { id:'p13', image:'', name:'Medicube Glow', cat:'Serums', price:17, oldPrice:null, rating:4.1, reviews:95, badge:null, stock:'in' },
+        { id:'p14', image:'', name:'Orange Pore Serum', cat:'Sun Care', price:23, oldPrice:null, rating:4.6, reviews:106, badge:null, stock:'in' },
+        { id:'p15', image:'', name:'Miss Sun Flower', cat:'Night Skin', price:20, oldPrice:null, rating:3.9, reviews:201, badge:null, stock:'in' },
+        { id:'p16', image:'', name:'Miss Serums', cat:'Serums', price:16, oldPrice:null, rating:3.7, reviews:190, badge:null, stock:'out' }
+    ];
+    const TONES = ['#e7ede3','#f3e2d8','#e3e9ef','#f4e9d8','#e9e3ef'];
+    function toneFor(cat){ let h=0; for(const c of cat) h=(h*31+c.charCodeAt(0))>>>0; return TONES[h % TONES.length]; }
+
+    let products = [];
+    let orders = [];
+    let storageReady = false;
+
+    async function loadProducts(){
+        const statusEl = document.getElementById('adminStatus');
+        try{
+            const res = await window.storage.get('glow-skin-products', true);
+            products = res ? JSON.parse(res.value) : DEFAULT_PRODUCTS.slice();
+            if (!res){ await window.storage.set('glow-skin-products', JSON.stringify(products), true); }
+
+            const orderRes = await window.storage.get('glow-skin-orders', true);
+            orders = orderRes ? JSON.parse(orderRes.value) : [];
+
+            storageReady = true;
+            statusEl.textContent = 'Synced · shared catalog & purchase history';
+        } catch(e){
+            console.error('Storage load failed, using local defaults', e);
+            products = DEFAULT_PRODUCTS.slice();
+            orders = [];
+            storageReady = false;
+            statusEl.textContent = 'Storage unavailable — changes stay local to this session';
+        }
+        nextProductNum = products.length + 1;
+        renderCatStrip(); renderProducts(); renderCart();
+        renderAdminStats(); renderAdminTable();
+        renderOrderStats(); renderOrderTable();
+    }
+
+    async function persist(){
+        if (!storageReady) return;
+        try{ await window.storage.set('glow-skin-products', JSON.stringify(products), true); }
+        catch(e){ console.error('Storage save failed', e); document.getElementById('adminStatus').textContent = 'Save failed — retry your last change'; }
+    }
+
+    async function persistOrders(){
+        if (!storageReady) return;
+        try{ await window.storage.set('glow-skin-orders', JSON.stringify(orders), true); }
+        catch(e){ console.error('Order storage save failed', e); document.getElementById('adminStatus').textContent = 'Order save failed — please retry checkout'; }
+    }
+
+    let nextProductNum = 1;
+
+    /* ============ image upload helper (resize + base64) ============ */
+    function fileToResizedDataUrl(file, maxDim = 320){
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onerror = () => reject(new Error('Could not read file'));
+            reader.onload = () => {
+                const img = new Image();
+                img.onerror = () => reject(new Error('Could not decode image'));
+                img.onload = () => {
+                    let { width, height } = img;
+                    if (width > height && width > maxDim){ height = Math.round(height * (maxDim/width)); width = maxDim; }
+                    else if (height > maxDim){ width = Math.round(width * (maxDim/height)); height = maxDim; }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = width; canvas.height = height;
+                    canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+                    resolve(canvas.toDataURL('image/jpeg', 0.82));
+                };
+                img.src = reader.result;
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+
+    /* ============ storefront state ============ */
+    let activeCat = 'All';
+    let searchTerm = '';
+    let sortMode = 'featured';
+    let cart = {};
+
+    function categories(){ return ['All', ...Array.from(new Set(products.map(p => p.cat)))]; }
+
+    function renderCatStrip(){
+        const strip = document.getElementById('catStrip');
+        strip.innerHTML = categories().map(c => `<button class="cat-chip ${c === activeCat ? 'active' : ''}" data-cat="${c}">${c}</button>`).join('');
+        strip.querySelectorAll('.cat-chip').forEach(btn => {
+            btn.addEventListener('click', () => { activeCat = btn.dataset.cat; renderCatStrip(); renderProducts(); });
+        });
+    }
+
+    function getVisible(){
+        let list = products.filter(p => {
+            if (activeCat !== 'All' && p.cat !== activeCat) return false;
+            if (searchTerm && !p.name.toLowerCase().includes(searchTerm.toLowerCase()) && !p.cat.toLowerCase().includes(searchTerm.toLowerCase())) return false;
+            return true;
+        });
+        if (sortMode === 'price-asc') list.sort((a,b) => a.price - b.price);
+        if (sortMode === 'price-desc') list.sort((a,b) => b.price - a.price);
+        if (sortMode === 'rating') list.sort((a,b) => b.rating - a.rating);
+        return list;
+    }
+
+    function stars(rating){ const full = Math.round(rating); return '★'.repeat(full) + '☆'.repeat(5-full); }
+
+    function renderProducts(){
+        const grid = document.getElementById('productGrid');
+        const list = getVisible();
+        document.getElementById('resultsCount').textContent = `${list.length} product${list.length !== 1 ? 's' : ''}`;
+
+        if (list.length === 0){
+            grid.innerHTML = `<div class="empty-state"><span class="serif">No products found</span>Try a different search term or category.</div>`;
+            return;
+        }
+
+        grid.innerHTML = list.map(p => {
+            const inCart = cart[p.id] || 0;
+            const outOfStock = p.stock === 'out';
+            const tone = toneFor(p.cat);
+            let stockNote = '';
+            if (p.stock === 'low') stockNote = `<div class="stock-note low">Only a few left</div>`;
+            if (p.stock === 'out') stockNote = `<div class="stock-note">Out of stock</div>`;
+            const thumbBg = p.image ? `background-image:url('${p.image}');` : `background:${tone};`;
+            return `<div class="product-card">
+        <div class="product-thumb" style="${thumbBg}">
+          ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
+          <button class="wishlist-btn" data-wish="${p.id}" aria-label="Save to wishlist">♡</button>
+          ${!p.image ? `<div class="jar" style="background:${tone};filter:brightness(0.85);"></div>` : ''}
+        </div>
+        <div class="product-info">
+          <div class="cat">${p.cat}</div>
+          <h4>${p.name}</h4>
+          <div class="rating"><span class="stars">${stars(p.rating)}</span> ${p.rating} (${p.reviews})</div>
+          <div class="price-row">
+            <span class="price">$${p.price.toFixed(2)}</span>
+            ${p.oldPrice ? `<span class="price-old">$${p.oldPrice.toFixed(2)}</span>` : ''}
+          </div>
+          ${stockNote}
+          <button class="add-btn ${inCart ? 'added' : ''}" data-add="${p.id}" ${outOfStock ? 'disabled style="opacity:0.5;cursor:not-allowed;"' : ''}>
+            ${outOfStock ? 'Out of stock' : inCart ? `In cart (${inCart})` : 'Add to cart'}
+          </button>
+        </div>
+      </div>`;
+        }).join('');
+
+        grid.querySelectorAll('[data-add]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const id = btn.dataset.add;
+                cart[id] = (cart[id] || 0) + 1;
+                renderProducts(); renderCart(); pulseCart();
+            });
+        });
+        grid.querySelectorAll('[data-wish]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.classList.toggle('active');
+                btn.textContent = btn.classList.contains('active') ? '♥' : '♡';
+            });
+        });
+    }
+
+    function pulseCart(){
+        const btn = document.getElementById('cartOpenBtn');
+        btn.style.transform = 'scale(1.06)';
+        setTimeout(() => btn.style.transform = 'scale(1)', 140);
+    }
+
+    function cartTotalCount(){ return Object.values(cart).reduce((a,b) => a+b, 0); }
+    function cartSubtotal(){
+        return Object.entries(cart).reduce((sum,[id,qty]) => {
+            const p = products.find(x => x.id === id);
+            return sum + (p ? p.price*qty : 0);
+        }, 0);
+    }
+
+    function renderCart(){
+        document.getElementById('cartCount').textContent = cartTotalCount();
+        const body = document.getElementById('drawerBody');
+        const foot = document.getElementById('drawerFoot');
+        const entries = Object.entries(cart).filter(([,qty]) => qty > 0);
+
+        if (entries.length === 0){
+            body.innerHTML = `<div class="cart-empty">Your cart is empty.<br>Add a product to get started.</div>`;
+            foot.style.display = 'none';
+            return;
+        }
+
+        foot.style.display = 'block';
+        body.innerHTML = entries.map(([id,qty]) => {
+            const p = products.find(x => x.id === id);
+            if (!p) return '';
+            const thumbBg = p.image ? `background-image:url('${p.image}');background-size:cover;` : `background:${toneFor(p.cat)};`;
+            return `<div class="cart-line">
+        <div class="jar-sm" style="${thumbBg}"></div>
+        <div class="cart-line-info">
+          <div class="name">${p.name}</div>
+          <div class="cat">${p.cat}</div>
+          <div class="qty-control">
+            <button data-dec="${id}" aria-label="Decrease quantity">−</button>
+            <span>${qty}</span>
+            <button data-inc="${id}" aria-label="Increase quantity">+</button>
+            <button class="remove-line" data-remove="${id}">Remove</button>
+          </div>
+        </div>
+        <div class="cart-line-price">$${(p.price*qty).toFixed(2)}</div>
+      </div>`;
+        }).join('');
+
+        document.getElementById('subtotalAmt').textContent = `$${cartSubtotal().toFixed(2)}`;
+
+        body.querySelectorAll('[data-inc]').forEach(b => b.addEventListener('click', () => { cart[b.dataset.inc]++; renderCart(); renderProducts(); }));
+        body.querySelectorAll('[data-dec]').forEach(b => b.addEventListener('click', () => { const id=b.dataset.dec; cart[id]=Math.max(0,cart[id]-1); renderCart(); renderProducts(); }));
+        body.querySelectorAll('[data-remove]').forEach(b => b.addEventListener('click', () => { delete cart[b.dataset.remove]; renderCart(); renderProducts(); }));
+    }
+
+    document.getElementById('searchInput').addEventListener('input', e => { searchTerm = e.target.value; renderProducts(); });
+    document.getElementById('sortSelect').addEventListener('change', e => { sortMode = e.target.value; renderProducts(); });
+
+    const overlay = document.getElementById('overlay');
+    const drawer = document.getElementById('drawer');
+    function openCart(){ overlay.classList.add('open'); drawer.classList.add('open'); }
+    function closeCart(){ overlay.classList.remove('open'); drawer.classList.remove('open'); }
+    document.getElementById('cartOpenBtn').addEventListener('click', openCart);
+    document.getElementById('drawerClose').addEventListener('click', closeCart);
+    overlay.addEventListener('click', closeCart);
+    document.getElementById('checkoutBtn').addEventListener('click', async () => {
+        const entries = Object.entries(cart).filter(([,qty]) => qty > 0);
+        if (entries.length === 0) return;
+
+        const nameInput = document.getElementById('checkoutName');
+        const emailInput = document.getElementById('checkoutEmail');
+        const customerName = nameInput.value.trim() || 'Guest';
+        const customerEmail = emailInput.value.trim();
+
+        const items = entries.map(([id, qty]) => {
+            const p = products.find(x => x.id === id);
+            return { id, name: p ? p.name : 'Unknown item', qty, price: p ? p.price : 0 };
+        });
+        const total = cartSubtotal();
+
+        const order = {
+            id: 'GS-' + Date.now().toString().slice(-6),
+            date: new Date().toISOString(),
+            customerName,
+            customerEmail,
+            items,
+            total
+        };
+
+        orders.unshift(order);
+        await persistOrders();
+        renderOrderStats(); renderOrderTable();
+
+        cart = {};
+        nameInput.value = ''; emailInput.value = '';
+        renderCart(); renderProducts();
+        closeCart();
+        alert(`Thanks${customerName !== 'Guest' ? ', ' + customerName : ''}! Order ${order.id} placed — total $${total.toFixed(2)}.`);
+    });
+
+    /* ============ ADMIN: search, sort, update, delete, image upload ============ */
+    const adminOverlay = document.getElementById('adminOverlay');
+    const adminPanel = document.getElementById('adminPanel');
+    let editingId = null;
+    let adminSearchTerm = '';
+    let adminSortMode = 'default';
+
+    function openAdmin(){ adminOverlay.classList.add('open'); adminPanel.classList.add('open'); renderAdminStats(); renderAdminTable(); renderOrderStats(); renderOrderTable(); }
+    function closeAdmin(){ adminOverlay.classList.remove('open'); adminPanel.classList.remove('open'); editingId = null; }
+    document.getElementById('adminOpenBtn').addEventListener('click', openAdmin);
+    document.getElementById('adminClose').addEventListener('click', closeAdmin);
+    adminOverlay.addEventListener('click', closeAdmin);
+
+    document.getElementById('tabProducts').addEventListener('click', () => switchAdminTab('products'));
+    document.getElementById('tabOrders').addEventListener('click', () => switchAdminTab('orders'));
+    function switchAdminTab(tab){
+        document.getElementById('tabProducts').classList.toggle('active', tab === 'products');
+        document.getElementById('tabOrders').classList.toggle('active', tab === 'orders');
+        document.getElementById('adminPanelProducts').style.display = tab === 'products' ? '' : 'none';
+        document.getElementById('adminPanelOrders').style.display = tab === 'orders' ? '' : 'none';
+    }
+
+    let orderSearchTerm = '';
+    let orderSortMode = 'date-desc';
+
+    function renderOrderStats(){
+        const totalOrders = orders.length;
+        const revenue = orders.reduce((s,o) => s + o.total, 0);
+        const uniqueCustomers = new Set(orders.map(o => (o.customerEmail || o.customerName || 'guest').toLowerCase())).size;
+        const avgOrder = totalOrders ? revenue / totalOrders : 0;
+        document.getElementById('orderStats').innerHTML = `
+      <div class="admin-stat"><span class="num">${totalOrders}</span><span class="lbl">Total orders</span></div>
+      <div class="admin-stat"><span class="num">$${revenue.toFixed(2)}</span><span class="lbl">Total revenue</span></div>
+      <div class="admin-stat"><span class="num">${uniqueCustomers}</span><span class="lbl">Unique customers</span></div>
+      <div class="admin-stat"><span class="num">$${avgOrder.toFixed(2)}</span><span class="lbl">Avg. order value</span></div>
+    `;
+    }
+
+    function getVisibleOrders(){
+        let list = orders.filter(o => {
+            if (!orderSearchTerm) return true;
+            const t = orderSearchTerm.toLowerCase();
+            return o.customerName.toLowerCase().includes(t) ||
+                (o.customerEmail || '').toLowerCase().includes(t) ||
+                o.id.toLowerCase().includes(t);
+        });
+        list = list.slice();
+        if (orderSortMode === 'date-desc') list.sort((a,b) => new Date(b.date) - new Date(a.date));
+        if (orderSortMode === 'date-asc') list.sort((a,b) => new Date(a.date) - new Date(b.date));
+        if (orderSortMode === 'total-desc') list.sort((a,b) => b.total - a.total);
+        if (orderSortMode === 'total-asc') list.sort((a,b) => a.total - b.total);
+        if (orderSortMode === 'customer') list.sort((a,b) => a.customerName.localeCompare(b.customerName));
+        return list;
+    }
+
+    function renderOrderTable(){
+        const wrap = document.getElementById('orderTableWrap');
+        const list = getVisibleOrders();
+
+        if (orders.length === 0){
+            wrap.innerHTML = `<div class="admin-empty">No purchases yet. Orders placed at checkout will appear here.</div>`;
+            return;
+        }
+        if (list.length === 0){
+            wrap.innerHTML = `<div class="admin-empty">No purchases match "${orderSearchTerm}".</div>`;
+            return;
+        }
+
+        const rows = list.map(o => {
+            const dt = new Date(o.date);
+            const dateStr = dt.toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
+            const itemsSummary = o.items.map(i => `${i.name} ×${i.qty}`).join(', ');
+            return `<tr data-order-row="${o.id}">
+        <td><span class="stock-flag in">${o.id}</span></td>
+        <td>${o.customerName}<div class="order-row-detail">${o.customerEmail || 'no email provided'}</div></td>
+        <td class="order-row-detail" style="max-width:220px;">${itemsSummary}</td>
+        <td>${dateStr}</td>
+        <td>$${o.total.toFixed(2)}</td>
+        <td><div class="admin-row-actions"><button type="button" class="delete-btn" data-delete-order="${o.id}">Delete</button></div></td>
+      </tr>`;
+        }).join('');
+
+        wrap.innerHTML = `<table class="admin-table">
+      <thead><tr>
+        <th>Order</th><th>Customer</th><th>Items</th><th>Date</th><th>Total</th><th>Actions</th>
+      </tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+
+        wrap.querySelectorAll('[data-delete-order]').forEach(b => b.addEventListener('click', async () => {
+            const id = b.dataset.deleteOrder;
+            if (!confirm(`Remove order ${id} from purchase history?`)) return;
+            orders = orders.filter(o => o.id !== id);
+            await persistOrders();
+            renderOrderStats(); renderOrderTable();
+        }));
+    }
+
+    document.getElementById('orderSearch').addEventListener('input', e => { orderSearchTerm = e.target.value; renderOrderTable(); });
+    document.getElementById('orderSortSelect').addEventListener('change', e => { orderSortMode = e.target.value; renderOrderTable(); });
+
+
+    function stockLabel(s){ if (s==='low') return 'Low stock'; if (s==='out') return 'Out of stock'; return 'In stock'; }
+
+    function renderAdminStats(){
+        const total = products.length;
+        const inStock = products.filter(p => p.stock==='in').length;
+        const low = products.filter(p => p.stock==='low').length;
+        const out = products.filter(p => p.stock==='out').length;
+        document.getElementById('adminStats').innerHTML = `
+      <div class="admin-stat"><span class="num">${total}</span><span class="lbl">Total products</span></div>
+      <div class="admin-stat"><span class="num">${inStock}</span><span class="lbl">In stock</span></div>
+      <div class="admin-stat"><span class="num">${low}</span><span class="lbl">Low stock</span></div>
+      <div class="admin-stat"><span class="num">${out}</span><span class="lbl">Out of stock</span></div>
+    `;
+    }
+
+    function getAdminVisible(){
+        let list = products.filter(p => {
+            if (!adminSearchTerm) return true;
+            const t = adminSearchTerm.toLowerCase();
+            return p.name.toLowerCase().includes(t) || p.cat.toLowerCase().includes(t);
+        });
+        list = list.slice();
+        if (adminSortMode === 'name') list.sort((a,b) => a.name.localeCompare(b.name));
+        if (adminSortMode === 'price-asc') list.sort((a,b) => a.price - b.price);
+        if (adminSortMode === 'price-desc') list.sort((a,b) => b.price - a.price);
+        if (adminSortMode === 'rating-desc') list.sort((a,b) => b.rating - a.rating);
+        if (adminSortMode === 'stock') { const order={in:0,low:1,out:2}; list.sort((a,b) => order[a.stock]-order[b.stock]); }
+        return list;
+    }
+
+    function renderAdminTable(){
+        const wrap = document.getElementById('adminTableWrap');
+        const list = getAdminVisible();
+
+        if (products.length === 0){
+            wrap.innerHTML = `<div class="admin-empty">No products yet. Add one above to get started.</div>`;
+            return;
+        }
+        if (list.length === 0){
+            wrap.innerHTML = `<div class="admin-empty">No products match "${adminSearchTerm}".</div>`;
+            return;
+        }
+
+        const rows = list.map(p => {
+            const thumbBg = p.image ? `background-image:url('${p.image}');` : `background:${toneFor(p.cat)};`;
+            if (editingId === p.id){
+                return `<tr data-row="${p.id}">
+          <td><div class="row-thumb-upload" style="${thumbBg}"><input type="file" accept="image/*" data-row-image="${p.id}"></div></td>
+          <td><input type="text" data-field="name" value="${p.name.replace(/"/g,'&quot;')}"></td>
+          <td><input type="text" data-field="cat" value="${p.cat.replace(/"/g,'&quot;')}"></td>
+          <td><input type="number" min="0" step="0.01" data-field="price" value="${p.price}"></td>
+          <td><input type="number" min="0" max="5" step="0.1" data-field="rating" value="${p.rating}"></td>
+          <td>
+            <select data-field="stock">
+              <option value="in" ${p.stock==='in'?'selected':''}>In stock</option>
+              <option value="low" ${p.stock==='low'?'selected':''}>Low stock</option>
+              <option value="out" ${p.stock==='out'?'selected':''}>Out of stock</option>
+            </select>
+          </td>
+          <td><div class="admin-row-actions"><button type="button" class="save-btn" data-save="${p.id}">Save</button><button type="button" data-cancel="${p.id}">Cancel</button></div></td>
+        </tr>`;
+            }
+            return `<tr data-row="${p.id}">
+        <td><div class="row-thumb" style="${thumbBg}"></div></td>
+        <td>${p.name}</td>
+        <td>${p.cat}</td>
+        <td>$${p.price.toFixed(2)}</td>
+        <td>${p.rating}</td>
+        <td><span class="stock-flag ${p.stock}">${stockLabel(p.stock)}</span></td>
+        <td><div class="admin-row-actions"><button type="button" data-edit="${p.id}">Edit</button><button type="button" class="delete-btn" data-delete="${p.id}">Delete</button></div></td>
+      </tr>`;
+        }).join('');
+
+        wrap.innerHTML = `<table class="admin-table">
+      <thead><tr>
+        <th>Image</th>
+        <th class="sortable" data-sort="name">Name</th>
+        <th>Category</th>
+        <th class="sortable" data-sort="price-asc">Price</th>
+        <th class="sortable" data-sort="rating-desc">Rating</th>
+        <th class="sortable" data-sort="stock">Stock</th>
+        <th>Actions</th>
+      </tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+
+        wrap.querySelectorAll('th.sortable').forEach(th => {
+            th.addEventListener('click', () => { adminSortMode = th.dataset.sort; renderAdminTable(); });
+        });
+
+        wrap.querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', () => { editingId = b.dataset.edit; renderAdminTable(); }));
+        wrap.querySelectorAll('[data-cancel]').forEach(b => b.addEventListener('click', () => { editingId = null; renderAdminTable(); }));
+
+        wrap.querySelectorAll('[data-row-image]').forEach(inp => {
+            // rebinds on every renderAdminTable() call, so this stays correct after edits
+            inp.addEventListener('change', async () => {
+                const file = inp.files[0];
+                if (!file) return;
+                const id = inp.dataset.rowImage;
+                const p = products.find(x => x.id === id);
+                try{
+                    p.image = await fileToResizedDataUrl(file);
+                    renderAdminTable();
+                } catch(e){ alert('Could not process that image.'); }
+            });
+        });
+
+        wrap.querySelectorAll('[data-save]').forEach(b => b.addEventListener('click', async () => {
+            const id = b.dataset.save;
+            const row = wrap.querySelector(`tr[data-row="${id}"]`);
+            const p = products.find(x => x.id === id);
+            if (!p || !row) return;
+
+            const name = row.querySelector('[data-field="name"]').value.trim();
+            const cat = row.querySelector('[data-field="cat"]').value.trim();
+            const price = parseFloat(row.querySelector('[data-field="price"]').value);
+            const rating = parseFloat(row.querySelector('[data-field="rating"]').value);
+            const stock = row.querySelector('[data-field="stock"]').value;
+
+            if (!name || !cat || isNaN(price) || price < 0){ alert('Please enter a valid name, category, and price.'); return; }
+
+            p.name = name; p.cat = cat; p.price = price;
+            p.rating = isNaN(rating) ? p.rating : Math.min(5, Math.max(0, rating));
+            p.stock = stock;
+
+            editingId = null;
+            await persist();
+            renderAdminTable(); renderAdminStats(); renderCatStrip(); renderProducts(); renderCart();
+        }));
+
+        wrap.querySelectorAll('[data-delete]').forEach(b => b.addEventListener('click', async () => {
+            const id = b.dataset.delete;
+            const p = products.find(x => x.id === id);
+            if (!p) return;
+            if (!confirm(`Remove "${p.name}" from the catalog?`)) return;
+
+            const idx = products.findIndex(x => x.id === id);
+            if (idx > -1) products.splice(idx, 1);
+            delete cart[id];
+
+            await persist();
+            renderAdminTable(); renderAdminStats(); renderCatStrip(); renderProducts(); renderCart();
+        }));
+    }
+
+    document.getElementById('adminSearch').addEventListener('input', e => { adminSearchTerm = e.target.value; renderAdminTable(); });
+    document.getElementById('adminSortSelect').addEventListener('change', e => { adminSortMode = e.target.value; renderAdminTable(); });
+
+    /* add-product form, including image upload (event delegation so it keeps working after re-render) */
+    let pendingImage = '';
+    const addImageUpload = document.getElementById('addImageUpload');
+    addImageUpload.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try{
+            pendingImage = await fileToResizedDataUrl(file);
+            addImageUpload.innerHTML = `<img src="${pendingImage}" alt=""><input type="file" id="af-image" accept="image/*">`;
+        } catch(err){ alert('Could not process that image.'); }
+    });
+
+    document.getElementById('adminAddForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const name = document.getElementById('af-name').value.trim();
+        const cat = document.getElementById('af-cat').value.trim();
+        const price = parseFloat(document.getElementById('af-price').value);
+        const ratingRaw = document.getElementById('af-rating').value;
+        const rating = ratingRaw === '' ? 4.5 : Math.min(5, Math.max(0, parseFloat(ratingRaw)));
+        const stock = document.getElementById('af-stock').value;
+        const badge = document.getElementById('af-badge').value.trim() || null;
+
+        if (!name || !cat || isNaN(price) || price < 0){ alert('Please enter a valid name, category, and price.'); return; }
+
+        products.push({ id:'p'+(nextProductNum++), image:pendingImage, name, cat, price, oldPrice:null, rating, reviews:0, badge, stock });
+
+        pendingImage = '';
+        addImageUpload.innerHTML = `<span>Upload image</span><input type="file" id="af-image" accept="image/*">`;
+
+        e.target.reset();
+        await persist();
+        renderAdminStats(); renderAdminTable(); renderCatStrip(); renderProducts();
+    });
+
+    loadProducts();
+</script>
+
 </body>
 </html>
